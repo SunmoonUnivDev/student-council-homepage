@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { ButtonLink, PageHeader, TextLink } from '@/components/ui';
+import { ButtonLink, InfoRow, PageHeader, TextLink } from '@/components/ui';
+import { CONTACTS } from '@/lib/data/council';
 import { asset, LINKS } from '@/lib/site';
+import { OrgChart } from './OrgChart';
 
 export const metadata: Metadata = { title: '총학생회 소개' };
 
@@ -40,17 +42,25 @@ export default function AboutPage() {
             className="size-24 shrink-0 sm:size-28 lg:mr-14 lg:size-[130px]"
           />
         </section>
-        <dl className="mt-8 flex flex-col gap-1 border-b border-line pb-6 sm:flex-row sm:gap-6">
-          <dt className="w-34 shrink-0 text-17 font-bold text-brand">찾아오시는 길</dt>
-          <dd className="text-17 font-medium lg:text-18">선문대학교 아산캠퍼스 학생회관 2층 210A호</dd>
-        </dl>
-        <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:gap-4">
-          {CHANNELS.map((c) => (
-            <ButtonLink key={c.href} href={c.href} variant="secondary">
-              {c.label}
-            </ButtonLink>
-          ))}
-        </div>
+        <OrgChart />
+
+        <section id="contact" className="mt-14 scroll-mt-6 lg:mt-20">
+          <h2 className="border-b-2 border-ink pb-4 text-22 font-bold lg:pb-5 lg:text-34">연락처</h2>
+          <dl>
+            {CONTACTS.map((c) => (
+              <InfoRow key={c.label} label={c.label}>
+                {c.value ?? <span className="text-ink-3">확인 후 공개</span>}
+              </InfoRow>
+            ))}
+          </dl>
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:gap-4">
+            {CHANNELS.map((c) => (
+              <ButtonLink key={c.href} href={c.href} variant="secondary">
+                {c.label}
+              </ButtonLink>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );

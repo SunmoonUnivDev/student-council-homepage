@@ -38,7 +38,7 @@ export default function Home() {
 
       <section className="wrap py-10 lg:py-15">
         <div className="border-b-2 border-ink pb-4 lg:pb-5">
-          <SectionTitle title="행사와 모집" href="/events" />
+          <SectionTitle title="행사와 설문" href="/events" />
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-7">
           {EVENTS.map((e) => (

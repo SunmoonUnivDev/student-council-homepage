@@ -26,10 +26,12 @@ http://localhost:3000 에서 볼 수 있습니다. `npm run build`를 하면 `ou
 |---|---|
 | `partners.ts` | 제휴 업체 9곳 (사진은 `public/images/partners/<slug>.webp`) |
 | `notices.ts` | 공지 목록과 상세, 주요 일정, 회의록 |
-| `events.ts` | 행사와 모집 (`open: true`면 신청 버튼이 보임) |
+| `events.ts` | 행사와 설문 (`open: true`면 신청 버튼이 보임) |
 | `pledges.ts` | 공약 이행률, 세부 사업, 진행 기록 |
 | `board.ts` | 건의 게시판 글 — **전부 예시** |
-| `bylaws.ts` | 학생회칙 — **장과 조 제목이 예시**, 원문을 받으면 교체 |
+| `council.ts` | 조직도와 연락처 (값이 없는 칸은 "확인 후 공개"로 나옴) |
+| `faq.ts` | 자주 묻는 질문 |
+| `bylaws.json` | 학생자치단체 회칙 12개 원문 (받기용 PDF는 `public/files/student-bylaws.pdf`) |
 
 메뉴와 바깥 링크는 `lib/site.ts`, 색과 글자 크기는 `app/globals.css`에 있습니다.
 
@@ -38,4 +40,4 @@ http://localhost:3000 에서 볼 수 있습니다. `npm run build`를 하면 `ou
 - 건의 접수와 저장, 사진 올리기, 이메일 알림: 지금은 입력 확인까지만 하고 어디에도 보내지 않습니다.
 - 학교 계정(SSO) 로그인과 비공개 글 열람
 - 운영자 화면(Payload CMS)
-- 회칙 원문 PDF, 개인정보처리방침, 영어 화면
+- 개인정보처리방침, 영어 화면

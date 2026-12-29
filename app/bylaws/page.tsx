@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { SoonButton } from '@/components/Soon';
 import { buttonClass, Icon, PageHeader } from '@/components/ui';
+import { asset } from '@/lib/site';
 import { Bylaws } from './Bylaws';
 
 export const metadata: Metadata = { title: '학생회칙' };
@@ -11,12 +11,16 @@ export default function BylawsPage() {
       <PageHeader
         crumbs={[{ label: '자료실' }, { label: '학생회칙' }]}
         title="학생회칙"
-        description="학생회의 조직과 운영 기준을 장과 조문별로 찾아볼 수 있습니다."
+        description="총학생회와 학생자치기구의 회칙을 장과 조문별로 찾아볼 수 있습니다."
         action={
-          <SoonButton message="회칙 원문 파일을 받으면 연결할 예정입니다" className={`${buttonClass()} lg:min-h-13`}>
+          <a
+            href={asset('/files/student-bylaws.pdf')}
+            download="선문대학교 학생자치단체 회칙.pdf"
+            className={`${buttonClass()} lg:min-h-13`}
+          >
             원문 PDF 받기
             <Icon name="download" />
-          </SoonButton>
+          </a>
         }
       />
       <div className="wrap py-10 lg:py-14">

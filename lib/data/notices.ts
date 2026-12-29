@@ -2,7 +2,7 @@ import { LINKS } from '../site';
 
 const insta = (id: string) => `https://www.instagram.com/sunmoon_41th/p/${id}/`;
 
-export const NOTICE_FILTERS = ['공지', '보고·결과', '행사·모집'] as const;
+export const NOTICE_FILTERS = ['공지', '보고·결과'] as const;
 
 export type Notice = {
   tag: string;
@@ -18,8 +18,6 @@ export const NOTICES: Notice[] = [
   { tag: '보고', filter: '보고·결과', title: '제1차 전체학생대표자회의 결과 보고', month: '11월', href: '/notices/assembly-1' },
   { tag: '결과', filter: '보고·결과', title: '해달 프렌즈 굿즈 공모전 수상작 발표', month: '11월', href: '/events/goods-contest' },
   { tag: '복지', filter: '공지', title: '기숙사 생활 개선 회의 결과 안내', month: '11월', href: '/notices/dormitory' },
-  { tag: '모집', filter: '행사·모집', title: '총학생회 × 총동문회 취업 특강 참여자 모집', month: '11월', href: '/events/career-talk' },
-  { tag: '행사', filter: '행사·모집', title: '해달 프렌즈 굿즈 디자인 공모전 안내', month: '11월', href: '/events/goods-contest' },
   { tag: '안내', filter: '공지', title: '2026학년도 2학기 학생회비 추가 납부 안내', month: '8월', href: insta('Dcu4db0k9Te') },
   { tag: '인터뷰', filter: '보고·결과', title: '김민주 총학생회장이 밝힌 채움의 공약과 목표', month: '8월', href: LINKS.interview },
 ];
@@ -87,7 +85,7 @@ export const NOTICE_DETAILS: NoticeDetail[] = [
       '기숙사 생활 중 불편 사항이나 추가로 개선이 필요한 부분이 있다면 2차 의견 접수 폼을 통해 전달해 주세요.',
     ],
     source: insta('DfyUdzcE6yq'),
-    prev: { title: '총학생회 × 총동문회 취업 특강 참여자 모집', href: '/events/career-talk' },
+    prev: { title: '2026학년도 2학기 학생회비 추가 납부 안내', href: insta('Dcu4db0k9Te') },
     next: { title: '해달 프렌즈 굿즈 공모전 수상작 발표', href: '/events/goods-contest' },
   },
 ];

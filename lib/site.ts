@@ -27,7 +27,8 @@ export const NAV: NavGroup[] = [
     label: '참여·건의',
     items: [
       { label: '건의 게시판', href: '/board' },
-      { label: '행사와 모집', href: '/events' },
+      { label: '행사와 설문', href: '/events' },
+      { label: '자주 묻는 질문', href: '/faq' },
     ],
   },
   {

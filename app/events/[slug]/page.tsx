@@ -18,7 +18,7 @@ export default async function EventPage(props: Props) {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: '참여·건의' }, { label: '행사와 모집', href: '/events' }]}
+        crumbs={[{ label: '참여·건의' }, { label: '행사와 설문', href: '/events' }]}
         title={e.title}
         description={e.description}
         action={<ButtonLink href="/events">행사 목록</ButtonLink>}
