@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/* 피그마 「디자인」 페이지의 색·글자·모서리 변수와 같은 값 */
+@theme {
+  --font-sans: var(--font-noto), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-num: var(--font-dm), var(--font-noto), sans-serif;
+  --font-slogan: var(--font-gowun), 'Batang', serif;
+
+  --color-ink: #142e28;
+  --color-ink-2: #5b736b;
+  --color-ink-3: #64756f;
+  --color-brand: #0b4538;
+  --color-brand-deep: #103e34;
+  --color-brand-soft: #396055;
+  --color-brand-muted: #52776d;
+  --color-accent: #087759;
+  --color-lime: #cce38c;
+  --color-subtle: #f4f8f5;
+  --color-neutral: #e3eae6;
+  --color-line: #dfeae4;
+  --color-edge: #b9cfc3;
+  --color-field: #cedfd6;
+  --color-mint: #e1f5eb;
+  --color-cream: #fff2d9;
+  --color-warn: #8a540a;
+  --color-danger: #c42f26;
+  --color-on-dark: #deefe7;
+  --color-on-dark-2: #d2e4dc;
+  --color-on-dark-3: #b9d3c7;
+  --color-on-dark-line: #6a9286;
+
+  --text-13: 13px;
+  --text-13--line-height: 22px;
+  --text-14: 14px;
+  --text-14--line-height: 21px;
+  --text-15: 15px;
+  --text-15--line-height: 23px;
+  --text-16: 16px;
+  --text-16--line-height: 24px;
+  --text-17: 17px;
+  --text-17--line-height: 26px;
+  --text-18: 18px;
+  --text-18--line-height: 28px;
+  --text-19: 19px;
+  --text-19--line-height: 31px;
+  --text-20: 20px;
+  --text-20--line-height: 30px;
+  --text-20--letter-spacing: -0.02em;
+  --text-22: 22px;
+  --text-22--line-height: 33px;
+  --text-22--letter-spacing: -0.02em;
+  --text-26: 26px;
+  --text-26--line-height: 39px;
+  --text-26--letter-spacing: -0.02em;
+  --text-28: 28px;
+  --text-28--line-height: 42px;
+  --text-28--letter-spacing: -0.02em;
+  --text-32: 32px;
+  --text-32--line-height: 48px;
+  --text-32--letter-spacing: -0.02em;
+  --text-34: 34px;
+  --text-34--line-height: 50px;
+  --text-34--letter-spacing: -0.02em;
+  --text-46: 46px;
+  --text-46--line-height: 64px;
+  --text-46--letter-spacing: -0.02em;
+
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    color: var(--color-ink);
+    background: #fff;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  summary,
+  label:has(input) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(20 46 40 / 0.45);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
