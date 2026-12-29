@@ -2,8 +2,8 @@
  * 조직도와 연락처. 회장 이름은 선문대신문 인터뷰, 부서는 총학생회 회칙 제18조를 따랐다.
  * 값이 없는 칸은 화면에 "확인 후 공개"로 나온다.
  */
-export const LEADERS: { role: string; name?: string; note?: string }[] = [
-  { role: '총학생회장', name: '김민주', note: '영상예술학과' },
+export const LEADERS: { role: string; name?: string }[] = [
+  { role: '총학생회장', name: '김민주' },
   { role: '부총학생회장' },
 ];
 

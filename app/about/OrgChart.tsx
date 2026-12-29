@@ -21,7 +21,6 @@ export function OrgChart() {
             >
               <p className="text-15 font-medium">{s.role}</p>
               <p className="text-20 font-bold">{s.name ?? '확인 후 공개'}</p>
-              {s.note && <p className="text-14">{s.note}</p>}
             </div>
             <Line />
           </div>
