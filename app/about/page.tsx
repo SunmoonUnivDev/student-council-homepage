@@ -10,7 +10,7 @@ const CHANNELS = [
   { label: '공식 인스타그램', href: LINKS.instagram },
   { label: '제휴 인스타그램', href: LINKS.partnerInstagram },
   { label: '카카오톡 채널', href: LINKS.kakao },
-  { label: '신청 링크 모음', href: LINKS.linktree },
+  { label: '링크 모음', href: LINKS.linktree },
 ];
 
 export default function AboutPage() {
