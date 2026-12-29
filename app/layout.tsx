@@ -11,8 +11,8 @@ const dm = DM_Sans({ variable: '--font-dm', subsets: ['latin'] });
 const gowun = Gowun_Batang({ variable: '--font-gowun', weight: '700', preload: false });
 
 export const metadata: Metadata = {
-  title: { default: '선문대학교 총학생회 채움', template: '%s | 선문대학교 총학생회 채움' },
-  description: '선문대학교 제41대 총학생회 채움. 공지사항, 제휴 혜택, 건의 게시판, 행사와 설문을 한곳에서 볼 수 있습니다.',
+  title: { default: '선문대학교 총학생회', template: '%s | 선문대학교 총학생회' },
+  description: '선문대학교 총학생회. 공지사항, 제휴 혜택, 건의 게시판, 행사와 설문을 한곳에서 볼 수 있습니다.',
   // 시안이라 검색 엔진에 나오지 않게 막아 둔다. 정식 공개할 때 지운다.
   robots: { index: false, follow: false },
 };

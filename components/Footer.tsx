@@ -10,7 +10,7 @@ export function Footer() {
       <div className="wrap pt-8 pb-8 lg:pt-13 lg:pb-4">
         <div className="flex flex-col gap-6 lg:flex-row lg:justify-between lg:gap-10">
           <div>
-            <p className="text-17 font-bold lg:text-22">선문대학교 제41대 총학생회 채움</p>
+            <p className="text-17 font-bold lg:text-22">선문대학교 총학생회</p>
             <address className="mt-3 text-14 text-on-dark-2 not-italic lg:text-16">
               충청남도 아산시 탕정면 선문로221번길 70 <span className="inline-block">선문대학교 학생회관 2층 210A호</span>
             </address>
