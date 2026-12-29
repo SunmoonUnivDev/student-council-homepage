@@ -1,7 +1,5 @@
 import { LINKS } from '../site';
 
-const insta = (id: string) => `https://www.instagram.com/sunmoon_41th/p/${id}/`;
-
 export const NOTICE_FILTERS = ['공지', '보고·결과'] as const;
 
 export type Notice = {
@@ -14,11 +12,11 @@ export type Notice = {
 };
 
 export const NOTICES: Notice[] = [
-  { tag: '공지', filter: '공지', title: '제41대 총학생회 채움 시국선언문', month: '12월', href: insta('Dg4mi_3zEc0') },
+  { tag: '공지', filter: '공지', title: '제41대 총학생회 채움 시국선언문', month: '12월', href: '/notices/declaration' },
   { tag: '보고', filter: '보고·결과', title: '제1차 전체학생대표자회의 결과 보고', month: '11월', href: '/notices/assembly-1' },
-  { tag: '결과', filter: '보고·결과', title: '해달 프렌즈 굿즈 공모전 수상작 발표', month: '11월', href: '/events/goods-contest' },
+  { tag: '결과', filter: '보고·결과', title: '해달 프렌즈 굿즈 공모전 수상작 발표', month: '11월', href: '/notices/goods-result' },
   { tag: '복지', filter: '공지', title: '기숙사 생활 개선 회의 결과 안내', month: '11월', href: '/notices/dormitory' },
-  { tag: '안내', filter: '공지', title: '2026학년도 2학기 학생회비 추가 납부 안내', month: '8월', href: insta('Dcu4db0k9Te') },
+  { tag: '안내', filter: '공지', title: '2026학년도 2학기 학생회비 추가 납부 안내', month: '9월', href: '/notices/student-fee' },
   { tag: '인터뷰', filter: '보고·결과', title: '김민주 총학생회장이 밝힌 채움의 공약과 목표', month: '8월', href: LINKS.interview },
 ];
 
@@ -29,66 +27,38 @@ export const SCHEDULE = [
   { date: '12. 31', title: '제휴 업체 9곳 혜택 종료 예정', href: '/partners' },
 ];
 
-export type NoticeDetail = {
-  slug: string;
-  tag: string;
-  title: string;
-  date: string;
-  body: string[];
-  table?: {
-    title: string;
-    rows: { category: string; title: string; note: string; status: string; done?: boolean }[];
-    after: string;
-  };
-  source: string;
-  prev?: { title: string; href: string };
-  next?: { title: string; href: string };
+/** 상세 화면이 있는 공지. 사진 설명은 화면 낭독기와 검색을 위한 글이다. */
+export const NOTICE_ALTS: Record<string, string[]> = {
+  declaration: ['시국선언문 전문. 내용은 아래 글과 같습니다'],
+  'assembly-1': [
+    '26-2 전학대회 결과 보고 표지',
+    '2026-2 전체학생대표자회의 개최. 회의 사진과 주요 논의 내용',
+    '건의사항 회신. 안건 1 학과 학생회 봉사시간 및 운영 지원: 부서 협의 완료, 학기당 기본 5시간, 최대 10시간 인정. 안건 2 와이파이 개선: 2027학년도 증설 예산 신청',
+    '건의사항 회신. 안건 3 산학협력단 1층 라운지 충전기 수리: 점검 후 보수 예정. 안건 4 보건관 4층 로비 책상 및 의자 교체: 노후 비품 12월 중 교체 예정. 안건 5 공대 운동장 앞 서치라이트 조명 개선: 방학 중 나무 전지 작업 예정',
+    '건의사항 회신. 안건 6 자연관 강의실 방충 및 방역: 방충망 교체 검토 중, 연 5회 법정 소독. 안건 7 방학 중 공용 공간 정리정돈: 유학생 오리엔테이션과 간담회에서 안내 예정',
+    '함께 해주신 모든 대표자분들께 감사드립니다',
+  ],
+  'goods-result': [
+    '해달프렌즈 굿즈 디자인 공모전 순위 발표 표지',
+    '1등 해달이 동전지갑, 275표',
+    '2등 해달이 프렌즈 피규어 키링, 255표',
+    '3등 해달이 바른자세 응원 인형, 210표',
+    '많은 관심과 참여 감사드립니다. 현장 투표판 사진',
+  ],
+  dormitory: [
+    '기숙사 생활 개선 의견 수렴 안내 및 회의 결과 안내 표지',
+    '10월 의견 수렴과 11월 9일 기숙사 운영과장 회의 결과 안내',
+    '구관 회의 결과. 냉장고 추가 배치, 에어컨 사용 기간 연장, 비상 대응 체계, 방역 강화, 소음 문제, 전자레인지 추가 배치, 온수 공급 개선',
+    '신관 회의 결과. 엘리베이터 운행 방식, 유학생 소음과 청결, 여학생동 남성 사감 출입 최소화, 출입 카메라 인식 오류, 기숙사 홈페이지 접속 오류, 택배와 공용 냉장고 도난 방지',
+    '신관 회의 결과. 조리실 공간과 전열기구 관리, 곰팡이와 누수, 무단 흡연 단속, 전기요금과 냉난방 사용',
+    '학우 여러분의 의견을 기숙사 측에 계속 전달하겠다는 총학생회 복지국 인사',
+  ],
+  'student-fee': [
+    '2026-2 선문대학교 학생회비 추가 납부 안내 표지',
+    '추가 납부 기간과 절차, 제출 서류. 등록 기간이 지나도 상시 납부할 수 있습니다',
+    '학생경비납입증명서 발급 방법: 포털, 학사종합, 등록/장학, 학생경비납입증명서, 출력, 캡처 후 제출. 추가 납부 문의용 오픈채팅 QR 코드',
+  ],
 };
-
-export const NOTICE_DETAILS: NoticeDetail[] = [
-  {
-    slug: 'assembly-1',
-    tag: '보고',
-    title: '제1차 전체학생대표자회의 결과 보고',
-    date: '2026.11.30',
-    body: [
-      '2026학년도 2학기 제1차 전체학생대표자회의에서 학과 대표들이 모은 건의 7건을 학교 담당 부서에 전달했고, 부서별 회신을 받았습니다. 안건별 답변과 앞으로 확인할 일정을 정리해 알려드립니다.',
-    ],
-    table: {
-      title: '안건별 학교 회신',
-      rows: [
-        { category: '전산', title: '교내 와이파이 연결 개선', note: '2027학년도 증설 예산 신청', status: '예산 신청' },
-        { category: '시설', title: '산학협력단 1층 라운지 충전기 수리', note: '시설 점검 후 보수 예정', status: '조치 예정' },
-        { category: '시설', title: '보건관 4층 로비 책상과 의자 교체', note: '노후 의자 교체 예정, 책상은 추후 검토', status: '검토 중' },
-        { category: '시설', title: '공대 운동장 앞 조명 개선', note: '조명을 가리는 나무 확인 후 가지치기 예정', status: '조치 예정' },
-        { category: '생활', title: '자연관 강의실 방충 및 방역', note: '방충망 교체 사업과 방역 소독 완료', status: '조치 완료', done: true },
-        { category: '생활', title: '방학 중 공용 공간 정리정돈', note: '오리엔테이션과 간담회에서 이용 수칙 안내 예정', status: '안내 예정' },
-        { category: '학생자치', title: '학과 학생회 봉사시간 지원', note: '담당 부서 협의 완료, 학기 말 최종 확인 예정', status: '협의 완료', done: true },
-      ],
-      after:
-        '기숙사 공용시설과 생활환경 개선 건은 기숙사 생활 개선 회의에서 따로 다루고 있습니다. 진행 상황은 건의 게시판에서 계속 업데이트합니다.',
-    },
-    source: insta('DgWM-NWk5ll'),
-    prev: { title: '해달 프렌즈 굿즈 공모전 수상작 발표', href: '/events/goods-contest' },
-    next: { title: '제41대 총학생회 채움 시국선언문', href: insta('Dg4mi_3zEc0') },
-  },
-  {
-    slug: 'dormitory',
-    tag: '복지',
-    title: '기숙사 생활 개선 회의 결과 안내',
-    date: '2026.11.15',
-    body: [
-      '기숙사 생활 개선을 위해 학우 여러분께서 전달해 주신 의견과 11월 9일 기숙사 운영과장님과 진행한 회의 결과를 안내드립니다.',
-      '지난 10월 12일부터 24일까지 진행한 기숙사 생활 관련 의견 수렴을 통해 구관과 신관의 다양한 불편 사항과 개선 요청을 접수하였습니다. 접수된 의견을 바탕으로 기숙사 측과 논의를 진행하였으며, 건물별 주요 건의 사항에 대한 검토 결과와 향후 조치 계획을 정리하였습니다.',
-      '주요 회의 결과 및 개선 계획\n구관과 신관의 시설 및 생활환경 개선, 공용시설 이용 문제, 안전관리 및 생활지도 등 학우 여러분께서 전달해 주신 의견에 대한 논의 결과를 카드뉴스에 담았습니다.',
-      '모든 사항이 즉각적으로 개선되기는 어렵지만, 개선이 필요한 부분은 지속적으로 기숙사 측과 협의하며 실질적인 변화로 이어질 수 있도록 노력하겠습니다.',
-      '기숙사 생활 중 불편 사항이나 추가로 개선이 필요한 부분이 있다면 2차 의견 접수 폼을 통해 전달해 주세요.',
-    ],
-    source: insta('DfyUdzcE6yq'),
-    prev: { title: '2026학년도 2학기 학생회비 추가 납부 안내', href: insta('Dcu4db0k9Te') },
-    next: { title: '해달 프렌즈 굿즈 공모전 수상작 발표', href: '/events/goods-contest' },
-  },
-];
 
 export const MINUTES = [
   { title: '제1차 전체학생대표자회의 결과 보고', month: '11월', href: '/notices/assembly-1' },

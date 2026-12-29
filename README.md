@@ -25,7 +25,8 @@ http://localhost:3000 에서 볼 수 있습니다. `npm run build`를 하면 `ou
 | 파일 | 내용 |
 |---|---|
 | `partners.ts` | 제휴 업체 9곳 (사진은 `public/images/partners/<slug>.webp`) |
-| `notices.ts` | 공지 목록과 상세, 주요 일정, 회의록 |
+| `notices.ts` | 공지 목록, 주요 일정, 회의록 |
+| `posts.json` | 공지·제휴 상세에 나오는 인스타그램 글 (사진은 `public/images/posts/<slug>/1.webp`부터) |
 | `events.ts` | 행사와 설문 (`open: true`면 신청 버튼이 보임) |
 | `pledges.ts` | 공약 이행률, 세부 사업, 진행 기록 |
 | `board.ts` | 건의 게시판 글 — **전부 예시** |

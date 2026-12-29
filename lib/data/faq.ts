@@ -48,7 +48,7 @@ export const FAQS: Faq[] = [
     id: 'partner-who',
     category: '제휴',
     question: '휴학생이나 대학원생도 제휴 혜택을 받을 수 있나요?',
-    answer: '네. 재학생, 휴학생, 대학원생, 교직원, 임직원이 이용할 수 있습니다.',
+    answer: '네. 재학생뿐 아니라 휴학생, 대학원생, 교직원, 임직원도 이용할 수 있습니다. 매장마다 인원이나 결제 조건이 다르니 매장별 안내를 확인하세요.',
   },
   {
     id: 'partner-map',
@@ -75,8 +75,8 @@ export const FAQS: Faq[] = [
     id: 'council-fee',
     category: '총학생회',
     question: '학생회비를 나중에 낼 수 있나요?',
-    answer: '2026학년도 2학기 추가 납부는 8월에 안내했습니다. 납부 기간과 방법은 공지 원문을 확인하고, 이후 일정은 카카오톡 채널로 문의해 주세요.',
-    link: { label: '추가 납부 공지 원문', href: 'https://www.instagram.com/sunmoon_41th/p/Dcu4db0k9Te/' },
+    answer: '네. 등록 기간이 지나도 상시 납부할 수 있습니다. 2026학년도 2학기는 카카오톡 오픈채팅방 「선문대학교 26-2 학생회비 추가납입」에서 신청하며, 필요한 서류는 공지에서 확인해 주세요.',
+    link: { label: '추가 납부 안내 보기', href: '/notices/student-fee' },
   },
   {
     id: 'council-minutes',

@@ -58,9 +58,9 @@ export const PLEDGES: Pledge[] = [
     ],
     records: [
       { date: '11.30', title: '자연관 방역 결과와 시설 정비 계획', href: '/notices/assembly-1' },
-      { date: '11.15', title: '기숙사 운영과장과의 회의 결과', href: '/notices/dormitory' },
-      { date: '10.11', title: '기숙사 생활 의견 접수 일정 안내', href: insta('DeYYbMzE7s2') },
-      { date: '09.04', title: '학습·휴게 공간 개선 설문 시작', href: insta('Dc0tCFsk24T') },
+      { date: '11.16', title: '기숙사 운영과장과의 회의 결과', href: '/notices/dormitory' },
+      { date: '10.12', title: '기숙사 생활 의견 접수 일정 안내', href: insta('DeYYbMzE7s2') },
+      { date: '09.03', title: '학습·휴게 공간 개선 설문 시작', href: insta('Dc0tCFsk24T') },
     ],
   },
 ];
