@@ -34,16 +34,17 @@ export default async function PartnerPage(props: Props) {
             alts={Array.from({ length: post.images }, (_, i) =>
               i === 0 ? `${p.name} 제휴 안내 표지` : i === post.images - 1 ? `${p.name} 위치 안내 지도` : `${p.name} 제휴 혜택 안내`,
             )}
-          />
+          >
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={LINKS.partnerMap} icon="location_on">
+                제휴 지도 보기
+              </ButtonLink>
+              <ButtonLink href={post.url} variant="secondary">
+                인스타그램에서 보기
+              </ButtonLink>
+            </div>
+          </InstaPost>
         </article>
-        <div className="mx-auto mt-8 flex max-w-[720px] flex-col gap-3 sm:flex-row">
-          <ButtonLink href={LINKS.partnerMap} icon="location_on">
-            제휴 지도 보기
-          </ButtonLink>
-          <ButtonLink href={post.url} variant="secondary">
-            인스타그램에서 보기
-          </ButtonLink>
-        </div>
       </div>
     </>
   );
