@@ -22,7 +22,7 @@ export default function Home() {
           </ul>
         </section>
         <section>
-          <SectionTitle title="주요 일정" />
+          <SectionTitle title="총학생회 주요일정" />
           <ul className="mt-4 flex flex-col gap-1 rounded-16 border border-line px-5 py-4 lg:mt-5 lg:gap-4 lg:px-7 lg:py-6">
             {SCHEDULE.map((s) => (
               <li key={s.title}>
