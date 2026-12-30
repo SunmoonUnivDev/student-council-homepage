@@ -1,0 +1,219 @@
+/* 로그인 화면, 미리보기, 올린 사진처럼 기능마다 더한 모양. 전체 모양은 theme.css에 있다. */
+body {
+  word-break: keep-all;
+}
+.btn--style-primary:not(.btn--disabled) {
+  --bg-color: #0b4538;
+  --hover-bg: #087759;
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--theme-text);
+  font-size: 22px;
+  font-weight: 700;
+}
+.login-note {
+  margin-bottom: 24px;
+  text-align: center;
+  color: var(--theme-elevation-650);
+}
+/* 이메일 발송을 연결하기 전이라 「비밀번호를 잊으셨나요?」를 눌러도 메일이 가지 않는다. 연결하면 지운다. */
+.login__form > a {
+  display: none;
+}
+.bylaw-summary {
+  margin: 0 0 8px;
+  color: #087759;
+  font-weight: 700;
+}
+
+/* 글 쓰는 칸 옆의 미리보기 */
+.preview-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: calc(var(--z-modal) - 1); /* 사진 올리는 창과 확인 창이 미리보기에 가려지지 않게 */
+  display: flex;
+  flex-direction: column;
+  width: var(--preview-width, 440px);
+  border-left: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-50);
+}
+.preview-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
+}
+
+.preview-panel__note {
+  order: 1;
+  flex: 1 0 100%;
+  min-width: 0;
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+}
+.preview-panel__area {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.preview-panel iframe {
+  display: block;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+}
+.preview-choice {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 4px;
+}
+.preview-choice button {
+  padding: 5px 12px;
+  border: 0;
+  background: var(--theme-elevation-0);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  cursor: pointer;
+}
+.preview-choice button[aria-pressed='true'] {
+  background: #0b4538;
+  color: #fff;
+  font-weight: 700;
+}
+@media (min-width: 1100px) {
+  body.preview-open .template-default {
+    padding-right: var(--preview-width, 440px);
+  }
+  /* 저장 알림이 미리보기의 버튼을 덮지 않게 한다 */
+  body.preview-open .payload-toast-container,
+  body.preview-open [data-sonner-toaster] {
+    right: calc(var(--preview-width, 440px) + 24px) !important;
+  }
+  body.preview-open .document-fields {
+    --main-gutter-h-right: var(--gutter-h);
+    --sidebar-gutter-h-left: var(--gutter-h);
+    display: block;
+  }
+  body.preview-open .document-fields__main,
+  body.preview-open .document-fields__sidebar-wrap {
+    position: static;
+    width: 100%;
+    height: auto;
+    border: 0;
+  }
+}
+@media (max-width: 1099px) {
+  .preview-panel {
+    width: 100vw;
+  }
+  .preview-panel__bar {
+    padding-left: 64px; /* 왼쪽 위 메뉴 버튼 자리 */
+  }
+}
+
+/* 글 쓰는 칸에 올린 사진: 한눈에 알아보게 크게 보여 준다. PDF처럼 그림이 없는 파일은 원래 목록 모양을 쓴다. */
+.upload--has-many__draggable-rows:has(.thumbnail img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  counter-reset: photo;
+}
+.upload--has-many__dragItem:has(.thumbnail img) .upload-field-card {
+  position: relative;
+  align-items: stretch;
+  height: 100%;
+  padding: 8px;
+  counter-increment: photo;
+}
+.upload--has-many__dragItem:has(.thumbnail img) :is(.upload-relationship-details, .upload-relationship-details__imageAndDetails) {
+  display: block;
+  width: 100%;
+}
+.upload--has-many__dragItem .thumbnail:has(img) {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  background: var(--theme-elevation-100);
+}
+.upload--has-many__dragItem .thumbnail img {
+  object-fit: contain; /* 포스터 글자가 잘리지 않게 전체를 보여 준다 */
+}
+.upload--has-many__dragItem:has(.thumbnail img) .upload-relationship-details__details {
+  margin: 8px 0 0;
+}
+/* 왼쪽 위: 순서 번호와 끄는 손잡이, 오른쪽 위: 설명 쓰기와 빼기 */
+.upload--has-many__dragItem:has(.thumbnail img) .upload--has-many__drag,
+.upload--has-many__dragItem:has(.thumbnail img) .upload-relationship-details__actions {
+  position: absolute;
+  top: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  background: var(--theme-elevation-0);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.upload--has-many__dragItem:has(.thumbnail img) .upload--has-many__drag {
+  left: 14px;
+  padding: 3px 8px 3px 4px;
+  cursor: grab;
+}
+.upload--has-many__dragItem:has(.thumbnail img) .upload--has-many__drag::after {
+  content: counter(photo);
+  font-weight: 700;
+}
+.upload--has-many__dragItem:has(.thumbnail img) .upload-relationship-details__actions {
+  right: 14px;
+  padding: 2px 4px;
+}
+/* 한 장만 넣는 사진(대표 사진, 포스터) */
+.upload-field-card--size-medium .thumbnail:has(img) {
+  width: 150px;
+  height: auto;
+  min-height: 0;
+  max-height: 190px;
+}
+.upload-field-card--size-medium .thumbnail img {
+  height: auto;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+/* 사진·파일 목록과 「기존 항목 중 선택」 창 */
+.file:has(img) .file__thumbnail {
+  width: 128px;
+  max-width: none;
+  height: 160px;
+  max-height: none;
+  background: var(--theme-elevation-100);
+}
+.file:has(img) .file__thumbnail img {
+  object-fit: contain;
+}
+.file:has(img) .file__filename {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+tr:has(.file img) td {
+  vertical-align: middle;
+}
+@media (max-width: 768px) {
+  .file:has(img) {
+    display: block;
+    width: 128px;
+  }
+  .file:has(img) .file__filename {
+    display: block;
+    margin: 6px 0 0;
+  }
+}

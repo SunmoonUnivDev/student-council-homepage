@@ -1,11 +1,7 @@
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${path}`;
 
+/** 총학생회 계정과 지도 주소는 운영자 화면의 「총학생회 정보」에 있다. */
 export const LINKS = {
-  instagram: 'https://www.instagram.com/sunmoon_41th/',
-  partnerInstagram: 'https://www.instagram.com/sunmoon_41th_partnership/',
-  kakao: 'https://pf.kakao.com/_CxeJBX',
-  linktree: 'https://linktr.ee/chaeum41th',
-  partnerMap: 'https://naver.me/FiPIiSvH',
   interview: 'https://press.sunmoon.ac.kr/news/articleView.html?idxno=50474',
   school: 'https://www.sunmoon.ac.kr/',
   portal: 'https://lily.sunmoon.ac.kr/MainPortal2.aspx',

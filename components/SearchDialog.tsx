@@ -1,49 +1,13 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useMemo, useState, type RefObject } from 'react';
-import { POSTS } from '@/lib/data/board';
-import { EVENTS } from '@/lib/data/events';
-import { FAQS } from '@/lib/data/faq';
-import { NOTICES } from '@/lib/data/notices';
-import { PARTNERS } from '@/lib/data/partners';
-import { NAV } from '@/lib/site';
+import { useMemo, useRef, useState, type RefObject } from 'react';
+import type { SearchEntry } from '@/app/(site)/search.json/route';
 import { Icon, SmartLink } from './ui';
-
-type Entry = { group: string; title: string; href: string; text: string };
-
-const INDEX: Entry[] = [
-  ...NAV.flatMap((g) => g.items.map((i) => ({ group: '메뉴', title: i.label, href: i.href, text: g.label }))),
-  { group: '소개', title: '조직도', href: '/about#organization', text: '총학생회 회장 부회장 부서 집행부' },
-  { group: '소개', title: '연락처', href: '/about#contact', text: '총학생회 사무실 위치 전화 이메일 운영 시간' },
-  ...NOTICES.map((n) => ({ group: '공지', title: n.title, href: n.href, text: n.tag })),
-  ...EVENTS.map((e) => ({ group: '행사', title: e.title, href: e.href, text: `${e.type} ${e.meta}` })),
-  ...PARTNERS.map((p) => ({
-    group: '제휴',
-    title: p.name,
-    href: `/partners/${p.slug}`,
-    text: `${p.category} ${p.benefit} ${p.summary}`,
-  })),
-  ...POSTS.map((p) => ({ group: '건의', title: p.title, href: `/board/${p.no}`, text: p.category })),
-  ...FAQS.map((f) => ({ group: '질문', title: f.question, href: `/faq#${f.id}`, text: `${f.category} ${f.answer}` })),
-];
-
-/** 회칙은 글이 길어서 모든 화면에 싣지 않고, 처음 검색할 때 불러온다. */
-const loadBylaws = async (): Promise<Entry[]> =>
-  (await import('@/lib/data/bylaws')).BYLAWS.flatMap((b) =>
-    b.chapters.flatMap((c) =>
-      c.articles.map((a) => ({
-        group: '회칙',
-        title: `${b.title} ${a.title || c.title}`,
-        href: `/bylaws#${a.id}`,
-        text: `${c.title} ${a.text}`,
-      })),
-    ),
-  );
 
 const ROW = 'flex items-baseline gap-4 px-5 py-3.5 hover:bg-subtle';
 
-function ResultText({ entry }: { entry: Entry }) {
+function ResultText({ entry }: { entry: SearchEntry }) {
   return (
     <>
       <span className="w-9 shrink-0 text-14 font-medium text-ink-2">{entry.group}</span>
@@ -54,12 +18,23 @@ function ResultText({ entry }: { entry: Entry }) {
 
 export function SearchDialog({ ref }: { ref: RefObject<HTMLDialogElement | null> }) {
   const [query, setQuery] = useState('');
-  const [bylaws, setBylaws] = useState<Entry[]>([]);
+  const [entries, setEntries] = useState<SearchEntry[]>();
+  const loading = useRef(false);
   const here = usePathname().replace(/\/$/, '');
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return q ? [...INDEX, ...bylaws].filter((e) => `${e.title} ${e.text}`.toLowerCase().includes(q)).slice(0, 12) : [];
-  }, [query, bylaws]);
+    return q ? (entries ?? []).filter((e) => `${e.title} ${e.text}`.toLowerCase().includes(q)).slice(0, 12) : [];
+  }, [query, entries]);
+  // 검색할 내용은 처음 검색할 때 한 번만 받아 온다.
+  const load = async () => {
+    if (loading.current) return;
+    loading.current = true;
+    try {
+      setEntries(await (await fetch('/search.json')).json());
+    } catch {
+      loading.current = false; // 다음 글자를 칠 때 다시 시도한다
+    }
+  };
   const close = () => ref.current?.close();
 
   return (
@@ -78,7 +53,7 @@ export function SearchDialog({ ref }: { ref: RefObject<HTMLDialogElement | null>
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
-            if (!bylaws.length) loadBylaws().then(setBylaws, () => {});
+            load();
           }}
           aria-label="검색어"
           placeholder="공지, 제휴 업체, 질문, 회칙 검색"
@@ -89,7 +64,7 @@ export function SearchDialog({ ref }: { ref: RefObject<HTMLDialogElement | null>
         </button>
       </div>
       <div aria-live="polite" className="max-h-[60vh] overflow-y-auto">
-        {query.trim() && results.length === 0 && (
+        {query.trim() && entries && results.length === 0 && (
           <p className="px-5 py-8 text-16 text-ink-2">「{query.trim()}」에 맞는 결과가 없습니다.</p>
         )}
         <ul>

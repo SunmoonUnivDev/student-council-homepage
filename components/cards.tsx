@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import type { BoardPost } from '@/lib/data/board';
-import type { EventItem } from '@/lib/data/events';
-import type { Notice } from '@/lib/data/notices';
-import type { Partner } from '@/lib/data/partners';
-import { asset } from '@/lib/site';
+import type { EventItem, Minutes, Notice, Partner } from '@/lib/shape';
 import { Icon, isExternal, SmartLink, Status, Tag } from './ui';
 
 export const BOARD_TONE = { '답변 완료': 'solid', '처리 중': 'outline', '답변 대기': 'muted' } as const;
@@ -72,6 +69,21 @@ export function NoticeRow({ notice }: { notice: Notice }) {
   );
 }
 
+export function MinutesRow({ minutes }: { minutes: Minutes }) {
+  return (
+    <li className="border-b border-line">
+      <Link href={minutes.href} className="group flex items-center gap-4 py-5 transition-colors hover:bg-subtle lg:gap-6 lg:px-4 lg:py-7">
+        <span className="flex flex-1 flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-6">
+          <Tag>회의 결과</Tag>
+          <span className="text-17 font-bold group-hover:text-accent lg:text-20">{minutes.title}</span>
+        </span>
+        <span className="shrink-0 text-16 text-ink-2">{minutes.month}</span>
+        <Icon name="chevron_right" className="text-brand lg:ml-2" />
+      </Link>
+    </li>
+  );
+}
+
 export function EventCard({ event, compact }: { event: EventItem; compact?: boolean }) {
   return (
     <Link
@@ -79,8 +91,8 @@ export function EventCard({ event, compact }: { event: EventItem; compact?: bool
       className="group flex flex-col overflow-hidden rounded-[14px] border border-[#dde4de] bg-white transition-colors hover:border-brand"
     >
       <img
-        src={asset(event.image)}
-        alt={event.imageAlt}
+        src={event.poster?.src ?? '/images/logo-mark.webp'}
+        alt={event.poster?.alt ?? ''}
         width={512}
         height={640}
         loading="lazy"
@@ -107,12 +119,12 @@ export function EventCard({ event, compact }: { event: EventItem; compact?: bool
 export function PartnerCard({ partner }: { partner: Partner }) {
   return (
     <Link
-      href={`/partners/${partner.slug}`}
+      href={partner.href}
       className="group flex overflow-hidden rounded-16 border border-line bg-white transition-colors hover:border-brand sm:flex-col sm:rounded-20"
     >
       <span className="relative w-28 shrink-0 sm:w-full">
         <img
-          src={asset(`/images/partners/${partner.slug}.webp`)}
+          src={partner.thumbnail?.src ?? '/images/logo-mark.webp'}
           alt=""
           loading="lazy"
           className="absolute inset-0 size-full object-cover sm:static sm:aspect-[406/216]"
@@ -124,7 +136,7 @@ export function PartnerCard({ partner }: { partner: Partner }) {
       <span className="flex min-w-0 flex-1 flex-col p-4 sm:px-6 sm:pt-5 sm:pb-6 xl:px-7">
         <span className="flex flex-wrap items-baseline justify-between gap-x-3 text-14 font-medium text-ink-2 sm:text-17 sm:font-bold xl:text-19">
           {partner.name}
-          <span className="hidden text-15 font-medium sm:inline">{partner.to}. 까지</span>
+          <span className="hidden text-15 font-medium sm:inline">{partner.until}. 까지</span>
         </span>
         <span className="mt-0.5 text-18 font-bold text-brand group-hover:text-accent sm:mt-1 sm:text-22 xl:text-26">
           {partner.benefit}
@@ -133,7 +145,7 @@ export function PartnerCard({ partner }: { partner: Partner }) {
           {partner.summary}
           <Icon name="chevron_right" size={22} className="hidden text-ink-2 sm:block" />
         </span>
-        <span className="mt-1 text-13 text-ink-2 sm:hidden">{partner.to}. 까지</span>
+        <span className="mt-1 text-13 text-ink-2 sm:hidden">{partner.until}. 까지</span>
       </span>
     </Link>
   );

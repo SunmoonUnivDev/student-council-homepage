@@ -1,10 +1,12 @@
+import { getCouncil } from '@/lib/cms';
 import { LINKS } from '@/lib/site';
 import { SoonButton } from './Soon';
 import { Icon } from './ui';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
-export function Footer() {
+export async function Footer() {
+  const { links } = await getCouncil();
   return (
     <footer className="bg-brand-deep text-white">
       <div className="wrap pt-8 pb-8 lg:pt-13 lg:pb-4">
@@ -28,7 +30,7 @@ export function Footer() {
               </a>
             </div>
             <div className="flex flex-wrap gap-x-5 lg:text-15">
-              <a href={LINKS.instagram} {...external} className="flex items-center gap-2 py-1.5 hover:underline">
+              <a href={links.instagram} {...external} className="flex items-center gap-2 py-1.5 hover:underline">
                 <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
@@ -36,7 +38,7 @@ export function Footer() {
                 </svg>
                 인스타그램
               </a>
-              <a href={LINKS.kakao} {...external} className="flex items-center gap-2 py-1.5 hover:underline">
+              <a href={links.kakao} {...external} className="flex items-center gap-2 py-1.5 hover:underline">
                 <Icon name="chat" />
                 카카오톡 채널
               </a>
