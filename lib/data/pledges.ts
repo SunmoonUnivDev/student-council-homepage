@@ -2,17 +2,16 @@ import { LINKS } from '../site';
 
 const insta = (id: string) => `https://www.instagram.com/sunmoon_41th/p/${id}/`;
 
-type Tone = 'done' | 'progress' | 'plan';
+/** 완료, 진행 중, 예정, 일정 미공개 */
+export type PledgeState = 'done' | 'progress' | 'plan' | 'none';
 
 export type Pledge = {
   no: string;
   title: string;
   summary: string;
   art: string;
-  artSelected?: string;
-  works: { name: string; status: string; tone: Tone; note: string }[];
+  works: { name: string; status: string; state: PledgeState; note: string }[];
   records: { date: string; title: string; href: string }[];
-  emptyNote?: string;
 };
 
 export const PLEDGES: Pledge[] = [
@@ -21,13 +20,11 @@ export const PLEDGES: Pledge[] = [
     title: '선문대동제 및 미니 축제',
     summary: '일정 미공개',
     art: '/images/art/festival.svg',
-    artSelected: '/images/art/festival-on.svg',
     works: [
-      { name: '선문대동제', status: '일정 미공개', tone: 'plan', note: '공개된 개최 일정이 없습니다.' },
-      { name: '미니 축제', status: '일정 미공개', tone: 'plan', note: '공개된 개최 일정이 없습니다.' },
+      { name: '선문대동제', status: '일정 미공개', state: 'none', note: '공개된 개최 일정이 없습니다.' },
+      { name: '미니 축제', status: '일정 미공개', state: 'none', note: '공개된 개최 일정이 없습니다.' },
     ],
     records: [],
-    emptyNote: '아직 공개된 축제 진행 기록이 없습니다.',
   },
   {
     no: '공약 02',
@@ -35,8 +32,8 @@ export const PLEDGES: Pledge[] = [
     summary: '와이파이 · 학사 시스템',
     art: '/images/art/wifi.svg',
     works: [
-      { name: '교내 와이파이 증설', status: '예산 신청', tone: 'progress', note: '2027학년도 증설 예산을 신청했습니다.' },
-      { name: '학사 시스템 개선', status: '설문 종료', tone: 'done', note: '수강신청·e-강의동 개선 의견을 모았습니다.' },
+      { name: '교내 와이파이 증설', status: '예산 신청', state: 'progress', note: '2027학년도 증설 예산을 신청했습니다.' },
+      { name: '학사 시스템 개선', status: '설문 종료', state: 'progress', note: '수강신청·e-강의동 개선 의견을 모았습니다.' },
     ],
     records: [
       { date: '11.30', title: '와이파이 증설 예산 신청에 대한 학교 답변', href: '/notices/assembly-1' },
@@ -50,11 +47,11 @@ export const PLEDGES: Pledge[] = [
     summary: '강의동 · 운동장 · 기숙사',
     art: '/images/art/campus.svg',
     works: [
-      { name: '자연관 방역', status: '완료', tone: 'done', note: '자연관 방역을 마쳤습니다.' },
-      { name: '충전기 점검·보수', status: '예정', tone: 'plan', note: '산학협력단 1층 충전기를 점검할 예정입니다.' },
-      { name: '보건관 의자 교체', status: '예정', tone: 'plan', note: '4층 로비 의자 일부를 교체할 예정입니다.' },
-      { name: '운동장 조명 개선', status: '예정', tone: 'plan', note: '조명을 가리는 나뭇가지를 정리할 예정입니다.' },
-      { name: '기숙사 생활 개선', status: '협의 중', tone: 'progress', note: '기숙사 측과 공용시설·안전 문제를 논의했습니다.' },
+      { name: '자연관 방역', status: '완료', state: 'done', note: '자연관 방역을 마쳤습니다.' },
+      { name: '충전기 점검·보수', status: '예정', state: 'plan', note: '산학협력단 1층 충전기를 점검할 예정입니다.' },
+      { name: '보건관 의자 교체', status: '예정', state: 'plan', note: '4층 로비 의자 일부를 교체할 예정입니다.' },
+      { name: '운동장 조명 개선', status: '예정', state: 'plan', note: '조명을 가리는 나뭇가지를 정리할 예정입니다.' },
+      { name: '기숙사 생활 개선', status: '협의 중', state: 'progress', note: '기숙사 측과 공용시설·안전 문제를 논의했습니다.' },
     ],
     records: [
       { date: '11.30', title: '자연관 방역 결과와 시설 정비 계획', href: '/notices/assembly-1' },
@@ -65,8 +62,8 @@ export const PLEDGES: Pledge[] = [
   },
 ];
 
-/** 이행률 집계 (산정 예시). 완료·진행·기록 없음 순서 */
-export const PLEDGE_COUNT = { done: 1, progress: 6, none: 2 };
+/** 진행 상황을 마지막으로 확인한 날 */
+export const PLEDGE_AS_OF = '2026. 11. 30.';
 
 export const ACTIVITIES = [
   {

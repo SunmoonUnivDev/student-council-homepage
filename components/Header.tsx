@@ -13,11 +13,11 @@ const LANGUAGE = '영어 화면은 아직 준비되지 않았습니다';
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2 lg:gap-2.5">
-      <img src={asset('/images/logo-mark.webp')} alt="" width={62} height={62} className="size-10 lg:size-[62px]" />
+    <Link href="/" className="flex items-center gap-2 xl:gap-2.5">
+      <img src={asset('/images/logo-mark.webp')} alt="" width={62} height={62} className="size-10 xl:size-[62px]" />
       <span className="flex flex-col text-brand">
-        <span className="text-17 font-black tracking-[-0.03em] lg:text-[21px]/[28px]">선문대학교 총학생회</span>
-        <span className="hidden font-num text-[10.3px]/4 font-bold lg:block">SUN MOON STUDENT COUNCIL</span>
+        <span className="text-17 font-black tracking-[-0.03em] xl:text-[21px]/[28px]">선문대학교 총학생회</span>
+        <span className="hidden font-num text-[10.3px]/4 font-bold xl:block">SUN MOON STUDENT COUNCIL</span>
       </span>
     </Link>
   );
@@ -39,17 +39,17 @@ export function Header() {
   };
 
   return (
-    <header className="relative z-30 bg-white max-lg:border-b max-lg:border-line">
-      <div className="wrap flex h-[60px] items-center justify-between max-lg:pr-2 lg:h-[94px]">
+    <header className="relative z-30 bg-white max-xl:border-b max-xl:border-line">
+      <div className="wrap flex h-[60px] items-center justify-between max-xl:pr-2 xl:h-[94px]">
         <Logo />
 
-        <nav aria-label="주 메뉴" className="hidden lg:block">
-          <ul className="flex">
+        <nav aria-label="주 메뉴" className="hidden xl:block">
+          <ul className="flex whitespace-nowrap">
             {NAV.map((group) => (
               <li key={group.label} className="group relative">
                 <Link
                   href={group.items[0].href}
-                  className="block px-4 py-4 text-18 font-bold group-hover:text-accent xl:px-[34px]"
+                  className="block px-[34px] py-4 text-18 font-bold group-hover:text-accent"
                 >
                   {group.label}
                 </Link>
@@ -73,7 +73,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center whitespace-nowrap xl:flex">
           <button type="button" onClick={openSearch} aria-label="검색" className="p-2 hover:text-accent">
             <Icon name="search" size={26} />
           </button>
@@ -94,7 +94,7 @@ export function Header() {
           </SoonButton>
         </div>
 
-        <div className="flex lg:hidden">
+        <div className="flex xl:hidden">
           <button type="button" onClick={openSearch} aria-label="검색" className="grid size-11 place-items-center">
             <Icon name="search" size={26} />
           </button>
@@ -112,7 +112,7 @@ export function Header() {
       <dialog
         ref={menu}
         aria-label="전체 메뉴"
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-white text-ink lg:hidden"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-white text-ink xl:hidden"
       >
         <div className="flex h-[60px] items-center justify-between border-b border-line pr-2 pl-5">
           <Logo />
